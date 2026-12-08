@@ -1,0 +1,19 @@
+# Each environment is synthetic-only. These are input parameters, not generated data.
+[development]
+seed = 20261207
+window_start = 2026-01-01
+window_days = 90
+user_count = 1000
+
+[test]
+seed = 7
+window_start = 2026-01-01
+window_days = 3
+user_count = 3
+
+[production]
+# Production means a deployment of this synthetic demo, never real-data ingestion.
+seed = 20261207
+window_start = 2026-01-01
+window_days = 90
+user_count = 1000

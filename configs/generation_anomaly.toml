@@ -1,0 +1,82 @@
+# Deliberately dirty profile. Output is isolated from every clean dataset and is
+# marked dataset_kind=anomaly_test. It is only for validator tests.
+[dataset]
+dataset_kind = "anomaly_test"
+generation_version = "1.1.0"
+profile = "anomaly"
+timezone = "Asia/Shanghai"
+output_format = "jsonl"
+
+[generation]
+random_seed = 4242
+start_date = 2026-01-05
+end_date = 2026-01-25
+observation_cutoff = 2026-01-30T00:00:00+08:00
+user_count = 60
+application_count = 6
+device_count_min = 1
+device_count_max = 2
+creation_window_ratio = 0.55
+registration_window_days = 7
+registration_delay_weights = [0.55, 0.20, 0.10, 0.07, 0.04, 0.02, 0.02]
+late_event_ratio = 0.05
+invalid_event_ratio = 0.08
+
+[demographics.region]
+east = 0.35
+central = 0.25
+west = 0.20
+northeast = 0.15
+unknown = 0.05
+
+[demographics.acquisition_channel]
+organic = 0.40
+campaign = 0.30
+referral = 0.20
+other = 0.10
+
+[activity_distribution]
+power = 0.10
+regular = 0.30
+casual = 0.40
+dormant = 0.20
+
+[registration_conversion]
+power = 0.85
+regular = 0.60
+casual = 0.35
+dormant = 0.12
+
+[active_day_probability]
+power = 0.80
+regular = 0.50
+casual = 0.22
+dormant = 0.06
+
+[sessions_per_day]
+power = [2, 4]
+regular = [1, 3]
+casual = [1, 2]
+dormant = [1, 1]
+
+[events_per_session]
+power = [4, 8]
+regular = [3, 6]
+casual = [2, 5]
+dormant = [1, 3]
+
+[event_probability]
+page_view = 0.40
+search = 0.25
+click = 0.20
+favorite = 0.07
+share = 0.04
+purchase = 0.04
+login = 0.60
+background = 0.90
+
+[time_distribution]
+weekend_activity_multiplier = 1.25
+peak_share = 0.70
+night_share = 0.05
+peak_windows = [[7.5, 9.0], [12.0, 13.5], [19.0, 22.0]]
